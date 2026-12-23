@@ -30,7 +30,7 @@ RUN apt-get update \
  && useradd --system --uid 10001 --gid app --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin app
 
 # checkov:skip=CKV_DOCKER_4:ADD --checksum is the only Dockerfile instruction that fetches a remote file with integrity verification; COPY cannot fetch.
-ADD --checksum=sha256:fe45bbebf92ad3e27a583bbb2ddd1553c521ed4d49af5514dc0a40372ea5395c \
+ADD --checksum=sha256:90a6f1a7978a1b1b096dca6c57511ca48d3b8cf052f8e704baf358f34ea2f21b \
     https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /etc/ssl/rds/global-bundle.pem
 RUN chmod 0444 /etc/ssl/rds/global-bundle.pem
 
