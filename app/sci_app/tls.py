@@ -21,7 +21,7 @@ from cryptography.x509.oid import NameOID
 def ensure_self_signed(cert_path: str, key_path: str, common_name: str = "sci-app.internal") -> None:
     if os.path.exists(cert_path) and os.path.exists(key_path):
         return
-    key = ec.generate_private_key(ec.SECP256R1())
+    key = ec.generate_private_key(ec.SECP384R1())
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, common_name)])
     now = dt.datetime.now(dt.timezone.utc)
     cert = (
@@ -34,7 +34,7 @@ def ensure_self_signed(cert_path: str, key_path: str, common_name: str = "sci-ap
         .not_valid_after(now + dt.timedelta(days=365))
         .add_extension(x509.SubjectAlternativeName([x509.DNSName(common_name)]), critical=False)
         .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
-        .sign(key, hashes.SHA256())
+        .sign(key, hashes.SHA384())
     )
     fd = os.open(key_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "wb") as fh:
